@@ -3,58 +3,306 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ホーム | ぷよぷよ紹介サイト</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>PUYOPUYO Showcase - 連鎖が世界を熱くする</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0b1e;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --accent-red: #ff4d4d;
+            --accent-blue: #00d2ff;
+            --accent-green: #39ff14;
+            --accent-yellow: #fff200;
+            --accent-purple: #bd00ff;
+            --text-color: #e0e0e0;
+            --neon-shadow: 0 0 10px rgba(0, 210, 255, 0.5), 0 0 20px rgba(0, 210, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                linear-gradient(rgba(0, 210, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 210, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            color: var(--text-color);
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .neon-text {
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(0, 210, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            color: var(--accent-blue);
+            text-shadow: var(--neon-shadow);
+            margin-bottom: 20px;
+            animation: flicker 3s infinite;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: #aaa;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            background: transparent;
+            border: 2px solid var(--accent-blue);
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: 0.3s;
+            box-shadow: var(--neon-shadow);
+        }
+
+        .btn:hover {
+            background: var(--accent-blue);
+            color: var(--bg-color);
+            box-shadow: 0 0 30px var(--accent-blue);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--accent-blue);
+            text-shadow: var(--neon-shadow);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 10px 30px rgba(0, 210, 255, 0.2);
+        }
+
+        .card h3 {
+            color: var(--accent-blue);
+            margin-bottom: 20px;
+        }
+
+        /* Puyo Colors */
+        .puyo-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .puyo-item {
+            width: 120px;
+            text-align: center;
+        }
+
+        .puyo-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            position: relative;
+            box-shadow: inset -5px -5px 15px rgba(0,0,0,0.5);
+        }
+
+        .puyo-red { background: var(--accent-red); box-shadow: 0 0 20px var(--accent-red); }
+        .puyo-blue { background: var(--accent-blue); box-shadow: 0 0 20px var(--accent-blue); }
+        .puyo-green { background: var(--accent-green); box-shadow: 0 0 20px var(--accent-green); }
+        .puyo-yellow { background: var(--accent-yellow); box-shadow: 0 0 20px var(--accent-yellow); }
+        .puyo-purple { background: var(--accent-purple); box-shadow: 0 0 20px var(--accent-purple); }
+
+        /* History Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 40px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        th {
+            background: rgba(0, 210, 255, 0.1);
+            color: var(--accent-blue);
+        }
+
+        /* Animations */
+        @keyframes flicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% { text-shadow: var(--neon-shadow); }
+            20%, 24%, 55% { text-shadow: none; }
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            color: #555;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .hero p { font-size: 1.1rem; }
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <h1>ぷよぷよ紹介サイト</h1>
-        <nav>
-            <ul>
-                <li><a href="index.html">ホーム</a></li>
-                <li><a href="rule.html">ルール解説</a></li>
-                <li><a href="technique.html">テクニック</a></li>
-                <li><a href="series.html">シリーズ紹介</a></li>
-            </ul>
-        </nav>
-    </header>
 
-    <main>
-        <section class="hero">
-            <h2>同じ色を4つ繋げて消す！</h2>
-            <p>シンプルだけど奥が深い、国民的アクションパズルゲーム「ぷよぷよ」の世界へようこそ。</p>
+    <section class="hero">
+        <h1>PUYOPUYO</h1>
+        <p>連鎖が世界を熱くする。</p>
+        <a href="#about" class="btn">ぷよぷよの世界へ</a>
+    </section>
+
+    <div class="container">
+        <section id="about">
+            <h2>ABOUT</h2>
+            <div class="card">
+                <p>ぷよぷよは、1991年に誕生した日本を代表するアクションパズルゲームです。同じ色の「ぷよ」を4つ繋げて消すというシンプルなルールながら、連鎖によって相手を圧倒する戦略性は、30年以上にわたって世界中のプレイヤーを魅了し続けています。</p>
+                <p style="margin-top: 20px;">現在は「ぷよぷよeスポーツ」として、プロプレイヤーによる熱い戦いが繰り広げられる競技タイトルとしても進化を続けています。</p>
+            </div>
         </section>
 
-        <section>
-            <h2>ぷよぷよとは？</h2>
-            <p>ぷよぷよは、1991年に登場して以来、多くのファンに愛され続けているパズルゲームです。上から落ちてくる「ぷよ」を操作し、同じ色を4つ以上繋げて消していくのが基本ルールです。</p>
-            <p>ただ消すだけでなく、消えた後に上にあったぷよが落ちてきてさらに消える「連鎖」を組むことで、相手にたくさんのおじゃまぷよを送ることができます。この連鎖の爽快感と戦略性が、ぷよぷよの最大の魅力です。</p>
-        </section>
-
-        <section>
-            <h2>コンテンツ紹介</h2>
-            <div class="card-container">
-                <div class="card">
-                    <h3>ルール解説</h3>
-                    <p>初心者の方でも安心！ぷよぷよの基本的なルールや、対戦の仕組みを分かりやすく解説します。</p>
-                    <a href="rule.html">詳しく見る</a>
+        <section id="puyos">
+            <h2>PUYOS</h2>
+            <div class="puyo-grid">
+                <div class="puyo-item">
+                    <div class="puyo-circle puyo-red"></div>
+                    <p>RED</p>
                 </div>
-                <div class="card">
-                    <h3>テクニック</h3>
-                    <p>連鎖を組むための「階段積み」や「GTR」など、上達に欠かせないテクニックを紹介します。</p>
-                    <a href="technique.html">詳しく見る</a>
+                <div class="puyo-item">
+                    <div class="puyo-circle puyo-blue"></div>
+                    <p>BLUE</p>
                 </div>
-                <div class="card">
-                    <h3>シリーズ紹介</h3>
-                    <p>初代から最新のeスポーツシーンまで、ぷよぷよの長い歴史を振り返ります。</p>
-                    <a href="series.html">詳しく見る</a>
+                <div class="puyo-item">
+                    <div class="puyo-circle puyo-green"></div>
+                    <p>GREEN</p>
+                </div>
+                <div class="puyo-item">
+                    <div class="puyo-circle puyo-yellow"></div>
+                    <p>YELLOW</p>
+                </div>
+                <div class="puyo-item">
+                    <div class="puyo-circle puyo-purple"></div>
+                    <p>PURPLE</p>
                 </div>
             </div>
         </section>
-    </main>
+
+        <section id="features">
+            <h2>FEATURES</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>SIMPLE</h3>
+                    <p>4つ繋げるだけ。誰でも一瞬で理解できる究極のシンプルさ。</p>
+                </div>
+                <div class="card">
+                    <h3>CHAIN</h3>
+                    <p>連鎖が起きた瞬間の爽快感。それはぷよぷよだけの特別な体験。</p>
+                </div>
+                <div class="card">
+                    <h3>E-SPORTS</h3>
+                    <p>一瞬の判断が勝敗を分ける。極限の思考スピードが求められる競技性。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="history">
+            <h2>HISTORY</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>YEAR</th>
+                        <th>TITLE</th>
+                        <th>NOTE</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1991</td>
+                        <td>ぷよぷよ</td>
+                        <td>伝説の始まり。MSX2/FC版からスタート。</td>
+                    </tr>
+                    <tr>
+                        <td>1994</td>
+                        <td>ぷよぷよ通</td>
+                        <td>「相殺」システム導入。対戦ルールの完成形。</td>
+                    </tr>
+                    <tr>
+                        <td>2003</td>
+                        <td>ぷよぷよフィーバー</td>
+                        <td>新キャラクターとフィーバーモードの登場。</td>
+                    </tr>
+                    <tr>
+                        <td>2018</td>
+                        <td>ぷよぷよeスポーツ</td>
+                        <td>競技シーンに特化した、現代のスタンダード。</td>
+                    </tr>
+                    <tr>
+                        <td>2020</td>
+                        <td>ぷよぷよテトリス2</td>
+                        <td>テトリスとの究極のコラボレーション。</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
 
     <footer>
-        <p>&copy; 2026 ぷよぷよ紹介プロジェクト</p>
+        <p>&copy; 2026 PUYOPUYO SHOWCASE PROJECT. Inspired by kamesan.cc</p>
     </footer>
+
 </body>
 </html>
